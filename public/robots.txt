@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://reddyfarm.vercel.app/sitemap.xml

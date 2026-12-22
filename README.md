@@ -2,6 +2,8 @@
 
 *Rooted in Tradition. Growing with Technology.*
 
+**Live Website:** https://reddyfarm.vercel.app/
+
 A responsive, modern single-page website built with **React + Vite + TypeScript + Tailwind CSS v4** and the **Soham Vibe Coding Toolkit** stack (`shadcn/ui` patterns + Radix primitives, `motion`, `lucide-react`, `@tanstack/react-query`, `react-hook-form`, `zod`, `sonner`, `@sentry/react`, `vitest`, `playwright`, `eslint`, `prettier`).
 
 ## Brand Color Palette
