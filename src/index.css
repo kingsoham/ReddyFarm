@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  /* Mandatory REDDY FARM Brand Palette */
+  --color-forest: #1b4332;
+  --color-forest-deep: #122d21;
+  --color-forest-mid: #24533f;
+
+  --color-leaf: #40916c;
+  --color-leaf-soft: #74c69d;
+  --color-leaf-dark: #2d6a4f;
+
+  --color-beige: #e6d5b8;
+  --color-beige-soft: #efe4d0;
+  --color-beige-deep: #d4bc96;
+
+  --color-cream: #faf6ee;
+  --color-cream-warm: #f3ecde;
+  --color-cream-pure: #fffcf7;
+
+  --color-harvest: #6f4e37;
+  --color-harvest-deep: #4e3422;
+  --color-harvest-warm: #8c6345;
+
+  /* Semantic tokens mapped to brand palette */
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-forest-deep);
+  --color-card: var(--color-cream-pure);
+  --color-card-foreground: var(--color-forest-deep);
+  --color-primary: var(--color-forest);
+  --color-primary-foreground: var(--color-cream);
+  --color-secondary: var(--color-beige);
+  --color-secondary-foreground: var(--color-forest-deep);
+  --color-muted: var(--color-cream-warm);
+  --color-muted-foreground: #415046;
+  --color-accent: var(--color-leaf);
+  --color-accent-foreground: var(--color-cream-pure);
+  --color-border: #d9cbb2;
+  --color-input: #cfbfa3;
+  --color-ring: var(--color-leaf);
+
+  /* Typography — bold heritage Zilla Slab + crisp Work Sans */
+  --font-display: "Zilla Slab", Georgia, "Times New Roman", serif;
+  --font-sans: "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Soft organic shadows */
+  --shadow-soft: 0 12px 36px -14px rgba(18, 45, 33, 0.14);
+  --shadow-card: 0 18px 48px -20px rgba(18, 45, 33, 0.18);
+  --shadow-elevated: 0 28px 64px -24px rgba(18, 45, 33, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-forest-deep);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-cream);
+    color: var(--color-forest-deep);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Subtle editorial paper grain overlay for premium earthy texture */
+.earth-grain {
+  background-image: radial-gradient(rgba(111, 78, 55, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.forest-grain {
+  background-image: radial-gradient(rgba(230, 213, 184, 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Offset scroll margins so fixed header never covers section titles */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-warm);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 67, 50, 0.35);
+  border-radius: 9999px;
+  border: 2px solid var(--color-cream-warm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(27, 67, 50, 0.6);
+}
